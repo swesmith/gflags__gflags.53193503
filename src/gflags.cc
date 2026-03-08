@@ -1283,10 +1283,10 @@ string CommandLineFlagParser::ProcessOptionsFromStringLocked(
     if (line_end == NULL)
         line_end = strchr(flagfile_contents, '\n');
     if (line_end == NULL) {
-      line.assign(flagfile_contents, strlen(flagfile_contents));
-    } else {
       line.assign(flagfile_contents, line_end - flagfile_contents);
       line_end += 1;
+    } else {
+      line.assign(flagfile_contents, strlen(flagfile_contents));
     }
     flagfile_contents = line_end;
 
