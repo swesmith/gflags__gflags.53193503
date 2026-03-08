@@ -1394,12 +1394,12 @@ bool AddFlagValidator(const void* flag_ptr, ValidateFnProto validate_fn_proto) {
   } else if (validate_fn_proto == flag->validate_function()) {
     return true;    // ok to register the same function over and over again
   } else if (validate_fn_proto != NULL && flag->validate_function() != NULL) {
+    flag->validate_fn_proto_ = validate_fn_proto;
+    return true;
+  } else {
     LOG(WARNING) << "Ignoring RegisterValidateFunction() for flag '"
                  << flag->name() << "': validate-fn already registered";
     return false;
-  } else {
-    flag->validate_fn_proto_ = validate_fn_proto;
-    return true;
   }
 }
 
