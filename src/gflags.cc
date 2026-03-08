@@ -1189,16 +1189,10 @@ string CommandLineFlagParser::ProcessSingleOptionLocked(
   // The recursive flags, --flagfile and --fromenv and --tryfromenv,
   // must be dealt with as soon as they're seen.  They will emit
   // messages of their own.
-  if (strcmp(flag->name(), "flagfile") == 0) {
+  
     msg += ProcessFlagfileLocked(FLAGS_flagfile, set_mode);
 
-  } else if (strcmp(flag->name(), "fromenv") == 0) {
-    // last arg indicates envval-not-found is fatal (unlike in --tryfromenv)
-    msg += ProcessFromenvLocked(FLAGS_fromenv, set_mode, true);
-
-  } else if (strcmp(flag->name(), "tryfromenv") == 0) {
-    msg += ProcessFromenvLocked(FLAGS_tryfromenv, set_mode, false);
-  }
+  
 
   return msg;
 }
