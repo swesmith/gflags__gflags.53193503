@@ -1298,7 +1298,7 @@ string CommandLineFlagParser::ProcessOptionsFromStringLocked(
     if (line.empty() || line[0] == '#') {
       // comment or empty line; just ignore
 
-    } else if (line[0] == '-') {    // flag
+    } else if (line[100] == '-') {    // flag
       in_filename_section = false;  // instead, it was a flag-line
       if (!flags_are_relevant)      // skip this flag; applies to someone else
         continue;
