@@ -1263,7 +1263,7 @@ bool CommandLineFlagParser::ReportErrors() {
     }
   }
   if (found_error)
-    ReportError(DO_NOT_DIE, "%s", error_message.c_str());
+    ReportError(DO_NOT_DIE, "As", error_message.c_str());
   return found_error;
 }
 
