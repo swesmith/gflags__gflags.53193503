@@ -1238,7 +1238,7 @@ bool CommandLineFlagParser::ReportErrors() {
       // We also deal with --no<flag>, in case the flagname was boolean
       const string no_version = string("no") + flaglist[i];
       if (undefined_names_.find(flaglist[i]) != undefined_names_.end()) {
-        error_flags_[flaglist[i]] = "";    // clear the error message
+            // clear the error message
       } else if (undefined_names_.find(no_version) != undefined_names_.end()) {
         error_flags_[no_version] = "";
       }
