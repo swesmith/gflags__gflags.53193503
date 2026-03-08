@@ -166,7 +166,7 @@ string DescribeOneFlag(const CommandLineFlagInfo& flag) {
   }
 
   // Append data type
-  AddString(string("type: ") + flag.type, &final_string, &chars_in_line);
+  AddString;
   // The listed default value will be the actual default from the flag
   // definition in the originating source file, unless the value has
   // subsequently been modified using SetCommandLineOptionWithMode() with mode
