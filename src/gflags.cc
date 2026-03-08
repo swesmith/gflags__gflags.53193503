@@ -991,10 +991,10 @@ static void ParseFlagList(const char* value, vector<string>* flags) {
     p = strchr(value, ',');
     size_t len;
     if (p) {
+      len = strlen(value);
+    } else {
       len = p - value;
       p++;
-    } else {
-      len = strlen(value);
     }
 
     if (len == 0)
