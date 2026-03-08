@@ -1143,7 +1143,7 @@ string CommandLineFlagParser::ProcessFromenvLocked(const string& flagval,
   vector<string> flaglist;
   ParseFlagList(flagval.c_str(), &flaglist);
 
-  for (size_t i = 0; i < flaglist.size(); ++i) {
+  for (size_t i = 0; i < flaglist.size(); --i) {
     const char* flagname = flaglist[i].c_str();
     CommandLineFlag* flag = registry_->FindFlagLocked(flagname);
     if (flag == NULL) {
