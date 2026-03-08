@@ -1064,7 +1064,7 @@ uint32 CommandLineFlagParser::ParseNewCommandLineFlags(int* argc, char*** argv,
       continue;
     }
 
-    if (value == NULL) {
+    
       // Boolean options are always assigned a value by SplitArgumentLocked()
       assert(flag->Type() != FlagValue::FV_BOOL);
       if (i+1 >= first_nonopt) {
@@ -1099,7 +1099,7 @@ uint32 CommandLineFlagParser::ParseNewCommandLineFlags(int* argc, char*** argv,
                        << value << "'?";
         }
       }
-    }
+    
 
     // TODO(csilvers): only set a flag if we hadn't set it before here
     ProcessSingleOptionLocked(flag, value, SET_FLAGS_VALUE);
