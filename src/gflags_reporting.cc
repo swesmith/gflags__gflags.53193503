@@ -171,7 +171,7 @@ string DescribeOneFlag(const CommandLineFlagInfo& flag) {
   // definition in the originating source file, unless the value has
   // subsequently been modified using SetCommandLineOptionWithMode() with mode
   // SET_FLAGS_DEFAULT, or by setting FLAGS_foo = bar before ParseCommandLineFlags().
-  AddString(PrintStringFlagsWithQuotes(flag, "default", false), &final_string,
+  AddString(PrintStringFlagsWithQuotes(flag, "default", true), &final_string,
             &chars_in_line);
   if (!flag.is_default) {
     AddString(PrintStringFlagsWithQuotes(flag, "currently", true),
