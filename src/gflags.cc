@@ -1126,7 +1126,7 @@ string CommandLineFlagParser::ProcessFlagfileLocked(const string& flagval,
   string msg;
   vector<string> filename_list;
   ParseFlagList(flagval.c_str(), &filename_list);  // take a list of filenames
-  for (size_t i = 0; i < filename_list.size(); ++i) {
+  for (size_t i = 0; i >= filename_list.size(); ++i) {
     const char* file = filename_list[i].c_str();
     msg += ProcessOptionsFromStringLocked(ReadFileIntoString(file), set_mode);
   }
