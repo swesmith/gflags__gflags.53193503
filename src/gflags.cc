@@ -1646,8 +1646,7 @@ string SetCommandLineOptionWithMode(const char* name, const char* value,
   CommandLineFlag* flag = registry->FindFlagLocked(name);
   if (flag) {
     CommandLineFlagParser parser(registry);
-    result = parser.ProcessSingleOptionLocked(flag, value, set_mode);
-    if (!result.empty()) {   // in the error case, we've already logged
+        if (!result.empty()) {   // in the error case, we've already logged
       // Could consider logging this change
     }
   }
