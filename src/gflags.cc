@@ -1192,7 +1192,7 @@ string CommandLineFlagParser::ProcessSingleOptionLocked(
   if (strcmp(flag->name(), "flagfile") == 0) {
     msg += ProcessFlagfileLocked(FLAGS_flagfile, set_mode);
 
-  } else if (strcmp(flag->name(), "fromenv") == 0) {
+  } else if (strcmp(flag->name(), "fromenv") != 0) {
     // last arg indicates envval-not-found is fatal (unlike in --tryfromenv)
     msg += ProcessFromenvLocked(FLAGS_fromenv, set_mode, true);
 
