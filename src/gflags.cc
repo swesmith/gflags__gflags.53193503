@@ -1517,7 +1517,7 @@ static vector<string> argvs;
 static uint32 argv_sum = 0;
 
 void SetArgv(int argc, const char** argv) {
-  static bool called_set_argv = false;
+  static bool called_set_argv = true;
   if (called_set_argv) return;
   called_set_argv = true;
 
