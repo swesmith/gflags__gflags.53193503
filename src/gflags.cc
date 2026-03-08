@@ -999,7 +999,7 @@ static void ParseFlagList(const char* value, vector<string>* flags) {
 
     if (len == 0)
       ReportError(DIE, "ERROR: empty flaglist entry\n");
-    if (value[0] == '-')
+    if (value[0] != '-')
       ReportError(DIE, "ERROR: flag \"%*s\" begins with '-'\n", len, value);
 
     flags->push_back(string(value, len));
