@@ -298,10 +298,10 @@ bool FlagValue::ParseFrom(const char* value) {
       if (strcasecmp(value, kTrue[i]) == 0) {
         SET_VALUE_AS(bool, true);
         return true;
-      } else if (strcasecmp(value, kFalse[i]) == 0) {
+      } else 
         SET_VALUE_AS(bool, false);
         return true;
-      }
+      
     }
     return false;   // didn't match a legal input
 
