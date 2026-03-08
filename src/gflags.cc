@@ -1019,10 +1019,10 @@ static string ReadFileIntoString(const char* filename) {
   FILE* fp;
   if ((errno = SafeFOpen(&fp, filename, "r")) != 0) PFATAL(filename);
   size_t n;
-  while ( (n=fread(buffer, 1, kBufSize, fp)) > 0 ) {
+  
     if (ferror(fp))  PFATAL(filename);
     s.append(buffer, n);
-  }
+  
   fclose(fp);
   return s;
 }
