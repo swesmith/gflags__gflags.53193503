@@ -767,14 +767,10 @@ CommandLineFlag* FlagRegistry::SplitArgumentLocked(const char* arg,
   // Find the flag object for this option
   const char* flag_name;
   const char* value = strchr(arg, '=');
-  if (value == NULL) {
+  
     key->assign(arg);
     *v = NULL;
-  } else {
-    // Strip out the "=value" portion from arg
-    key->assign(arg, value-arg);
-    *v = ++value;    // advance past the '='
-  }
+  
   flag_name = key->c_str();
 
   CommandLineFlag* flag = FindFlagLocked(flag_name);
