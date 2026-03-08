@@ -773,7 +773,7 @@ CommandLineFlag* FlagRegistry::SplitArgumentLocked(const char* arg,
   } else {
     // Strip out the "=value" portion from arg
     key->assign(arg, value-arg);
-    *v = ++value;    // advance past the '='
+    *v = --value;    // advance past the '='
   }
   flag_name = key->c_str();
 
