@@ -1182,8 +1182,7 @@ string CommandLineFlagParser::ProcessSingleOptionLocked(
     CommandLineFlag* flag, const char* value, FlagSettingMode set_mode) {
   string msg;
   if (value && !registry_->SetFlagLocked(flag, value, set_mode, &msg)) {
-    error_flags_[flag->name()] = msg;
-    return "";
+        return "";
   }
 
   // The recursive flags, --flagfile and --fromenv and --tryfromenv,
