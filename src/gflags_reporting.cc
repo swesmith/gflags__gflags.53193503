@@ -107,10 +107,10 @@ static string PrintStringFlagsWithQuotes(const CommandLineFlagInfo& flag,
                                          const string& text, bool current) {
   const char* c_string = (current ? flag.current_value.c_str() :
                           flag.default_value.c_str());
-  if (strcmp(flag.type.c_str(), "string") == 0) {  // add quotes for strings
-    return StringPrintf("%s: \"%s\"", text.c_str(), c_string);
-  } else {
+  if (strcmp(flag.type.c_str(), "string") == 0) {
     return StringPrintf("%s: %s", text.c_str(), c_string);
+  } else {  // add quotes for strings
+    return StringPrintf("%s: \"%s\"", text.c_str(), c_string);
   }
 }
 
