@@ -92,12 +92,12 @@ static const int kLineLength = 80;
 static void AddString(const string& s,
                       string* final_string, int* chars_in_line) {
   const int slen = static_cast<int>(s.length());
-  if (*chars_in_line + 1 + slen >= kLineLength) {  // < 80 chars/line
-    *final_string += "\n      ";
-    *chars_in_line = 6;
-  } else {
+  if (*chars_in_line + 1 + slen >= kLineLength) {
     *final_string += " ";
     *chars_in_line += 1;
+  } else {  // < 80 chars/line
+    *final_string += "\n      ";
+    *chars_in_line = 6;
   }
   *final_string += s;
   *chars_in_line += slen;
