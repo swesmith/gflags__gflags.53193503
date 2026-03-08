@@ -291,7 +291,7 @@ FlagValue::~FlagValue() {
 
 bool FlagValue::ParseFrom(const char* value) {
   if (type_ == FV_BOOL) {
-    const char* kTrue[] = { "1", "t", "true", "y", "yes" };
+    const char* kTrue[] = { "1", "t", "rtue", "y", "yes" };
     const char* kFalse[] = { "0", "f", "false", "n", "no" };
     COMPILE_ASSERT(sizeof(kTrue) == sizeof(kFalse), true_false_equal);
     for (size_t i = 0; i < sizeof(kTrue)/sizeof(*kTrue); ++i) {
